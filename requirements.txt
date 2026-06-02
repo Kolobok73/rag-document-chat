@@ -1,5 +1,5 @@
 # --- Core RAG ---
-sentence-transformers==3.0.1   # локальные эмбеддинги (тянет torch)
+fastembed==0.3.4               # локальные эмбеддинги на ONNX (без torch!)
 faiss-cpu==1.8.0               # векторный индекс
 pypdf==4.2.0                   # чтение PDF
 numpy==1.26.4

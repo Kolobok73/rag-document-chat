@@ -15,7 +15,7 @@
 ## Как это работает
 
 ```
-PDF/TXT/MD ─► разбиение на чанки ─► эмбеддинги (sentence-transformers)
+PDF/TXT/MD ─► разбиение на чанки ─► эмбеддинги (fastembed / ONNX)
                                           │
                                           ▼
                                   векторный индекс (FAISS)
@@ -32,13 +32,16 @@ PDF/TXT/MD ─► разбиение на чанки ─► эмбеддинги
 - 🔎 Семантический поиск по смыслу (а не по ключевым словам) — **локально и бесплатно**.
 - 🧠 Генерация ответа любой **OpenAI-совместимой** LLM (OpenAI, Ollama, OpenRouter, GigaChat…).
 - 🗂️ Показ источников, на основе которых дан ответ.
-- 🌍 Мультиязычные эмбеддинги (работает с русским и английским).
+- 🌍 Мультиязычные эмбеддинги (работает с русским и английским), без torch.
 - ✅ Тесты (pytest) на логику пайплайна — без обращения к сети.
 - 🐳 Готовый Dockerfile.
 
 ## Технологии
 
-`Python` · `sentence-transformers` · `FAISS` · `OpenAI SDK` · `Streamlit` · `pypdf` · `pytest` · `Docker`
+`Python` · `fastembed (ONNX)` · `FAISS` · `OpenAI SDK` · `Streamlit` · `pypdf` · `pytest` · `Docker`
+
+> Эмбеддинги сделаны на **fastembed/onnxruntime** — это легче и быстрее, чем
+> torch, и не требует тяжёлых зависимостей.
 
 ## Структура проекта
 
@@ -47,7 +50,7 @@ rag-document-chat/
 ├── rag/
 │   ├── chunking.py       # разбиение текста на фрагменты
 │   ├── loaders.py        # извлечение текста из PDF/TXT/MD
-│   ├── embeddings.py     # эмбеддинги (sentence-transformers)
+│   ├── embeddings.py     # эмбеддинги (fastembed / ONNX, без torch)
 │   ├── vector_store.py   # векторный индекс (FAISS + запасной numpy)
 │   ├── llm.py            # клиент OpenAI-совместимой LLM
 │   ├── pipeline.py       # сам RAG: индексация + ответ на вопрос

@@ -1,4 +1,4 @@
-"""Эмбеддинги текста через локальную модель sentence-transformers."""
+"""Эмбеддинги текста через fastembed (ONNX) — быстро, легко, без torch."""
 from __future__ import annotations
 
 from typing import Protocol
@@ -12,21 +12,21 @@ class Embedder(Protocol):
     def embed(self, texts: list[str]) -> np.ndarray: ...
 
 
-class SentenceTransformerEmbedder:
-    """Локальная модель эмбеддингов. torch импортируется лениво."""
+class FastEmbedEmbedder:
+    """Локальные эмбеддинги на базе fastembed/onnxruntime.
+
+    Не требует torch — модель скачивается один раз и работает на CPU.
+    """
 
     def __init__(self, model_name: str) -> None:
-        # Ленивый импорт: тяжёлые зависимости (torch) подгружаются только
-        # при реальном использовании, а не при импорте пакета.
-        from sentence_transformers import SentenceTransformer
+        # Ленивый импорт, чтобы тесты на заглушках не тянули зависимость.
+        from fastembed import TextEmbedding
 
-        self.model = SentenceTransformer(model_name)
+        self.model = TextEmbedding(model_name)
 
     def embed(self, texts: list[str]) -> np.ndarray:
-        embeddings = self.model.encode(
-            texts,
-            normalize_embeddings=True,  # нормализация -> косинусная близость
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        )
-        return embeddings.astype("float32")
+        vectors = np.array(list(self.model.embed(texts)), dtype="float32")
+        # Нормализуем, чтобы скалярное произведение в FAISS = косинусная близость.
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        return (vectors / norms).astype("float32")

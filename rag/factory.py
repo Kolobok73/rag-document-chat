@@ -2,13 +2,13 @@
 from __future__ import annotations
 
 from rag.config import settings
-from rag.embeddings import SentenceTransformerEmbedder
+from rag.embeddings import FastEmbedEmbedder
 from rag.llm import OpenAICompatibleLLM
 from rag.pipeline import RAGPipeline
 
 
 def build_pipeline() -> RAGPipeline:
-    embedder = SentenceTransformerEmbedder(settings.embedding_model)
+    embedder = FastEmbedEmbedder(settings.embedding_model)
     llm = OpenAICompatibleLLM(
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key,
