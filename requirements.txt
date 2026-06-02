@@ -6,6 +6,7 @@ numpy==1.26.4
 
 # --- LLM (OpenAI-совместимый клиент) ---
 openai==1.35.7
+httpx==0.27.2                  # openai 1.35 несовместим с httpx>=0.28 (аргумент proxies)
 python-dotenv==1.0.1
 
 # --- UI ---
