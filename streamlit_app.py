@@ -77,15 +77,24 @@ def main() -> None:
                 answer_text = "Сначала загрузите и проиндексируйте документ слева."
                 st.warning(answer_text)
             else:
-                with st.spinner("Ищу ответ в документах..."):
-                    answer = pipeline.ask(question)
-                answer_text = answer.text
-                st.markdown(answer_text)
-                if answer.sources:
-                    with st.expander("Источники"):
-                        for i, chunk in enumerate(answer.sources, start=1):
-                            st.markdown(f"**{i}. {chunk.source}**")
-                            st.text(chunk.text[:500])
+                try:
+                    with st.spinner("Ищу ответ в документах..."):
+                        answer = pipeline.ask(question)
+                    answer_text = answer.text
+                    st.markdown(answer_text)
+                    if answer.sources:
+                        with st.expander("Источники"):
+                            for i, chunk in enumerate(answer.sources, start=1):
+                                st.markdown(f"**{i}. {chunk.source}**")
+                                st.text(chunk.text[:500])
+                except Exception as exc:  # noqa: BLE001 - показываем понятную ошибку
+                    answer_text = (
+                        "Не удалось получить ответ от LLM. Проверьте, что сервер "
+                        "модели запущен (например, Ollama), а в .env указана модель, "
+                        "которая помещается в память (например, `llama3.2:1b`).\n\n"
+                        f"Детали: {exc}"
+                    )
+                    st.error(answer_text)
         st.session_state["messages"].append(
             {"role": "assistant", "content": answer_text}
         )
