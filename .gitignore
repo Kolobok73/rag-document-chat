@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Секреты и локальные настройки
+.env
+
+# Пользовательские документы (не коммитим чужие PDF)
+data/*
+!data/.gitkeep
+
+# Кэш моделей / HuggingFace
+.cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
